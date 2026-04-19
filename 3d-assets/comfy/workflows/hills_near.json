@@ -1,0 +1,92 @@
+{
+  "prompt": {
+    "1": {
+      "class_type": "CheckpointLoaderSimple",
+      "inputs": {
+        "ckpt_name": "samaritan3dCartoon_v40SDXL.safetensors"
+      }
+    },
+    "2": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "3d render, cycles render, plastic toy silhouette, mid-distance rolling green grass hills as a gentle wavy ribbon, smooth rounded plastic-toy hill shapes with a few small rounded bush blobs, simple mono-color green surface, mild atmospheric haze, under a clear empty uniform bright blue sky, hills occupy only bottom 30% of image, vast empty uniform blue sky fills the upper 70%, no surface texture, no leaves, no grass blades, just solid smooth shapes, no tall trees, no large trees, no dominant foliage, no mountains, no peaks, no snow, no buildings, no clouds, no birds, no characters, complete composition, fully contained within frame, no clipped objects, no cut-off, soft margin of empty space around subject, objects centered and whole",
+        "clip": [
+          "1",
+          1
+        ]
+      }
+    },
+    "3": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "realistic, photograph, photo, dark, gritty, horror, dystopian, people, person, character, mario, luigi, princess, creature, animal, mushroom, power-up, star, coin, pipe, castle, house, building, structure, road, path, sign, fence, text, logo, watermark, signature, ui, hud, frame, border, jpeg artifacts, noise, blurry, low quality, worst quality, grain, cropped, cut off, clipped, out of frame, partial object, text label, complex scene, busy composition, crowded, many objects",
+        "clip": [
+          "1",
+          1
+        ]
+      }
+    },
+    "4": {
+      "class_type": "EmptyLatentImage",
+      "inputs": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      }
+    },
+    "5": {
+      "class_type": "KSampler",
+      "inputs": {
+        "seed": 5200,
+        "steps": 30,
+        "cfg": 9.0,
+        "sampler_name": "dpmpp_2m",
+        "scheduler": "karras",
+        "denoise": 1.0,
+        "model": [
+          "1",
+          0
+        ],
+        "positive": [
+          "2",
+          0
+        ],
+        "negative": [
+          "3",
+          0
+        ],
+        "latent_image": [
+          "4",
+          0
+        ]
+      }
+    },
+    "6": {
+      "class_type": "VAEDecodeTiled",
+      "inputs": {
+        "samples": [
+          "5",
+          0
+        ],
+        "vae": [
+          "1",
+          2
+        ],
+        "tile_size": 512,
+        "overlap": 64,
+        "temporal_size": 64,
+        "temporal_overlap": 8
+      }
+    },
+    "7": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "6",
+          0
+        ],
+        "filename_prefix": "shadows_bg"
+      }
+    }
+  }
+}
